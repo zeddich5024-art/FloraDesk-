@@ -41,5 +41,8 @@ function Afficher_Plante(){
 //Nombre total de références (espèces en stock).
 const NombreTotal=document.querySelector("#Nombre-total")
 NombreTotal.textContent=plantes.length;
+//Quantité globale d'unités en stock.
+const QuantitéGlobale=document.querySelector("#Quantité-globale");
+QuantitéGlobale.textContent=plantes.reduce((somme,plante) => somme+plante.quantity,0)
 
 Afficher_Plante();
