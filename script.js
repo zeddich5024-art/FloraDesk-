@@ -15,14 +15,14 @@ function Afficher_Plante(){
     <span class="absolute top-4 left-4 bg-white px-4 py-2 rounded-xl font-semibold text-gray-700 shadow">${plante.category}</span>
 
     <!-- Stock -->
-    ${plante.quantity <= 5 ?` <span class="absolute top-4 right-4 bg-rose-600 text-white px-4 py-2 rounded-xl font-semibold">&#11044 Stock critique</span>`:""}
+    ${plante.quantity <= 5 ?` <span class="absolute top-4 right-4 bg-rose-600 text-white px-4 py-2 rounded-xl font-semibold">Stock critique</span>`:""}
     </div>
 
     <!-- Informations -->
-    <div class="p-6">
+    <div class="px-6 py-4">
     <h2 class="text-2xl font-bold text-gray-900">${plante.name}</h2>
     <p class="text-gray-500 ">${plante.scientificName}</p>
-    <span class="inline-block mt-5 bg-white text-amber-700 px-4 py-2 rounded-xl">${plante.exposition}</span>
+    <span class="inline-block mt-5 bg-amber-100 text-amber-700 px-4 py-2 rounded-xl">${plante.exposition}</span>
     </div>
     <div class="border-t border-gray-100 p-6 flex justify-between items-center">
     <div>                
@@ -38,13 +38,60 @@ function Afficher_Plante(){
     Container.appendChild(card);
 })
 }
-//Nombre total de références (espèces en stock).
-const NombreTotal=document.querySelector("#Nombre-total")
-NombreTotal.textContent=plantes.length;
-//Quantité globale d'unités en stock.
-const QuantitéGlobale=document.querySelector("#Quantité-globale");
-QuantitéGlobale.textContent=plantes.reduce((somme,plante) => somme+plante.quantity,0)
-// Valeur financière totale de l'inventaire (en DH).
-const ValeurFinancière=document.querySelector("#Valeur-financière");
-ValeurFinancière.textContent=plantes.reduce((somme,plante) => somme+(plante.price * plante.quantity),0)
+function Tableau_bord(){
+    //Nombre total de références (espèces en stock).
+    const NombreTotal=document.querySelector("#Nombre-total")
+    NombreTotal.textContent=plantes.length;
+    //Quantité globale d'unités en stock.
+    const QuantitéGlobale=document.querySelector("#Quantité-globale");
+    QuantitéGlobale.textContent=plantes.reduce((somme,plante) => somme+plante.quantity,0)
+    console.log(QuantitéGlobale)
+    // Valeur financière totale de l'inventaire (en DH).
+    const ValeurFinancière=document.querySelector("#Valeur-financière");
+    ValeurFinancière.textContent=plantes.reduce((somme,plante) => somme+(plante.price * plante.quantity),0)
+    console.log(ValeurFinancière)
+}
+// idex de card plante
+let Index=plantes.length + 1;
+// function Ajouter les plantes
+function AjouterPlante(){
+    const nomplante=document.querySelector("#nom");
+    const scientifique=document.querySelector("#scientifique");
+    const categorie=document.querySelector("#categorie");
+    const exposition=document.querySelector("#exposition");
+    const quantite=document.querySelector("#quantite");
+    const prix=document.querySelector("#prix");
+    const lien_image=document.querySelector("#image");
+    const watering=document.querySelector("#watering");
+    
+    
+    
+    const plante={
+      id: "plt-" + Index,
+      name: nomplante.value,
+      scientificName: scientifique.value,
+      category: categorie.value,
+      exposition: exposition.value,
+      watering: watering.value,
+      quantity: Number(quantite.value),
+      price: Number(prix.value),
+      image: lien_image.value
+    }
+    plantes.push(plante);
+    Index++;
+    console.log(plantes)
+}
+
+// form ajouter plante
+const formjouter=document.querySelector("#formjouter");
+formjouter.addEventListener("submit",(e)=>{
+    e.preventDefault();
+    AjouterPlante();
+    console.log("hg")
+    formjouter.reset(); 
+    Tableau_bord();
+    Afficher_Plante();
+})
+console.log(plantes)
+Tableau_bord()
 Afficher_Plante();
