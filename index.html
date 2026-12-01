@@ -18,7 +18,7 @@
             <ul class="flex gap-3 mr-2 text-white text-sm">
                 <li class="hover:text-blue-500 hidden sm:none"><a href="#Tableau-Bord">Tableau de bord</a></li>
                 <li class="hover:text-blue-500 hidden sm:none"><a href="">Inventaire</a></li>
-                <li class="hover:scale-105 bg-green-800 p-2 rounded-lg shadow-xl border-gray-500 border-1 cursor-pointer"><a href="">+ Nouvelle plante</a></li>
+                <li class="hover:scale-105 bg-green-800 p-2 rounded-lg shadow-xl border-gray-500 border-1 cursor-pointer"><a href="#AjouterPlante">+ Nouvelle plante</a></li>
             </ul>
         </nav>
     </header>
@@ -76,12 +76,8 @@
     <section>
         <section class="px-6 py-8">
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">
-            Catalogue & Gestion des Stocks
-        </h1>
-        <span class="text-sm text-slate-500 bg-white border border-slate-200 rounded-full px-4 py-2">
-            Alerte automatique si stock ≤ 5 unités
-        </span>
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">Catalogue & Gestion des Stocks</h1>
+        <span class="text-sm text-slate-500 bg-white border border-slate-200 rounded-full px-4 py-2">Alerte automatique si stock ≤ 5 unités</span>
     </div>
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 md:p-6">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -116,6 +112,66 @@
     </div>
     <div id="plantsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-6"></div>
     </section>
+     <section class="max-w-7xl mx-6 mb-4 px-4 sm:px-6 lg:px-8 py-8 bg-white border border-gray-200 rounded-xl shadow-xl p-5 sm:p-8" id="AjouterPlante">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Ajouter ou modifier une plante</h2>
+                <p class="text-gray-500 mt-2 text-sm sm:text-lg">Tous les champs marqués d'un astérisque (*) sont obligatoires et validés avant enregistrement.</p>
+            </div>
+            <form class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="nom" class="block text-gray-700 font-medium mb-2"> Nom commun <span class="text-red-500">*</span></label>
+                        <input type="text" id="nom" name="nom" placeholder="Ex : Lavande papillon" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                    </div>
+                    <div>
+                        <label for="scientifique" class="block text-gray-700 font-medium mb-2"> Nom scientifique</label>
+                        <input type="text" id="scientifique" name="scientifique" placeholder="Ex : Lavandula stoechas" class="w-full bg-gray-50 border border-gray-300  rounded-2xl px-5 py-4 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="categorie" class="block text-gray-700 font-medium mb-2"> Catégorie <span class="text-red-500">*</span></label>
+                        <select id="categorie" name="categorie" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                            <option value="">Sélectionner une catégorie...</option>
+                            <option value="fleurs">Fleurs</option>
+                            <option value="arbres">Arbres</option>
+                            <option value="arbustes">Arbustes</option>
+                            <option value="plantes-grasses">Plantes grasses</option>
+                            <option value="aromatiques">Plantes aromatiques</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="exposition" class="block text-gray-700 font-medium mb-2"> Exposition <span class="text-red-500">*</span></label>
+                        <select id="exposition" name="exposition" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                            <option value="">Choisir l'exposition...</option>
+                            <option value="soleil">Plein soleil</option>
+                            <option value="mi-ombre">Mi-ombre</option>
+                            <option value="ombre">Ombre</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="quantite" class="block text-gray-700 font-medium mb-2">Quantité en stock<span class="text-red-500">*</span></label>
+                        <input type="number" id="quantite" name="quantite" min="0" placeholder="Ex : 15" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                    </div>
+                    <div>
+                        <label for="prix" class="block text-gray-700 font-medium mb-2">Prix unitaire (DH)<span class="text-red-500">*</span></label>
+                        <input type="number" id="prix" name="prix" min="0" step="0.01" placeholder="Ex : 45.00" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-4 outline-non focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                    </div> 
+                </div>
+                <div>
+                    <label for="image"class="block text-gray-700 font-medium mb-2">URL de l'image<span class="text-gray-400">(optionnel)</span></label>
+                    <input type="url" id="image" name="image" placeholder="https://exemple.com/image-plante.jpg" class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                </div>
+                <div class="flex flex-col-reverse sm:flex-row justify-end gap-3">
+                    <button type="reset" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-7 py-3 rounded-2xl font-semibold transition">Réinitialiser </button>
+                    <button type="submit" class="bg-green-700 hover:bg-green-800 text-white px-7 py-3 rounded-2xl font-semibold transition">Enregistrer la plante</button>
+                </div>
+            </form>
+        
+    </section>
+
     </main>
 </body>
 </html>
