@@ -38,5 +38,8 @@ function Afficher_Plante(){
     Container.appendChild(card);
 })
 }
+//Nombre total de références (espèces en stock).
+const NombreTotal=document.querySelector("#Nombre-total")
+NombreTotal.textContent=plantes.length;
 
 Afficher_Plante();
