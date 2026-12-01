@@ -53,6 +53,20 @@ function Tableau_bord(){
 }
 // idex de card plante
 let Index=plantes.length + 1;
+
+// Afficher le formulaire Ajouter plante
+const form=document.querySelector("#form-ajouter");
+const btnajouter=document.querySelector("#btn-ajouter")
+btnajouter.addEventListener("click",()=>{
+    form.showModal();
+})
+ 
+// button annuler formulaire Ajouter plante
+const btnX=document.querySelector("#btnX");
+btnX.addEventListener("click",()=>{
+    form.close();
+})
+
 // function Ajouter les plantes
 function AjouterPlante(){
     const nomplante=document.querySelector("#nom");
@@ -89,6 +103,7 @@ formjouter.addEventListener("submit",(e)=>{
     AjouterPlante();
     console.log("hg")
     formjouter.reset(); 
+    form.close();
     Tableau_bord();
     Afficher_Plante();
 })
