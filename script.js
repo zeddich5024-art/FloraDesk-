@@ -30,8 +30,8 @@ function Afficher_Plante(){
     <p class="text-rose-600 font-semibold">Reste : ${plante.quantity} unités</p>
     </div>
     <div class="flex gap-4">
-    <button onclick="modifierPlante(${plante.id})" class="text-gray-600 hover:text-green-700" aria-label="Modifier ${plante.name}"><i class="fa-solid fa-pen"></i></button>
-    <button onclick="supprimerPlante(${plante.id})" class="text-gray-600 hover:text-red-600" aria-label="Supprimer ${plante.name}"><i class="fa-solid fa-trash-can"></i></button>
+    <button id="modifierPlante" class="text-gray-600 hover:text-green-700" aria-label="Modifier ${plante.name}"><i class="fa-solid fa-pen"></i></button>
+    <button id="supprimerPlante" class="text-gray-600 hover:text-red-600" aria-label="Supprimer ${plante.name}"><i class="fa-solid fa-trash-can"></i></button>
     </div>
     </div>
     `;
@@ -44,5 +44,7 @@ NombreTotal.textContent=plantes.length;
 //Quantité globale d'unités en stock.
 const QuantitéGlobale=document.querySelector("#Quantité-globale");
 QuantitéGlobale.textContent=plantes.reduce((somme,plante) => somme+plante.quantity,0)
-
+// Valeur financière totale de l'inventaire (en DH).
+const ValeurFinancière=document.querySelector("#Valeur-financière");
+ValeurFinancière.textContent=plantes.reduce((somme,plante) => somme+(plante.price * plante.quantity),0)
 Afficher_Plante();
