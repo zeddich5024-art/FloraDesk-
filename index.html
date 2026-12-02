@@ -119,20 +119,22 @@
                 <button id="btnX" class="text-3xl absolute right-2 top-2 border-none cursor-pointer hover:scale-105">x</button>
             </div>
             <form class="space-y-8" id="formjouter">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                     <div>
-                        <label for="nom" class="block text-gray-700 font-medium mb-2"> Nom commun <span class="text-red-500">*</span></label>
-                        <input type="text" id="nom" name="nom" placeholder="Ex : Lavande papillon" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-2 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <label for="nom" class="block text-gray-700 font-medium mb-2"> Nom commun </label>
+                        <input type="text" id="nom" name="nom" placeholder="Ex : Lavande papillon"  class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-1 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <p id="messagenom" class="text-sm text-red-600"></p>
                     </div>
                     <div>
                         <label for="scientifique" class="block text-gray-700 font-medium mb-2"> Nom scientifique</label>
-                        <input type="text" id="scientifique" name="scientifique" placeholder="Ex : Lavandula stoechas" class="w-full bg-gray-50 border border-gray-300  rounded-2xl px-5 py-2 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <input type="text" id="scientifique" name="scientifique" placeholder="Ex : Lavandula stoechas" class="w-full bg-gray-50 border border-gray-300  rounded-2xl px-5 py-1 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <p id="messagescientifique" class="text-sm text-red-600"></p>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
-                        <label for="categorie" class="block text-gray-700 font-medium mb-2"> Catégorie <span class="text-red-500">*</span></label>
-                        <select id="categorie" name="categorie" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-2 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <label for="categorie" class="block text-gray-700 font-medium mb-2"> Catégorie </label>
+                        <select id="categorie" name="categorie"  class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-1 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
                             <option value="">Sélectionner une catégorie...</option>
                             <option value="fleurs">Fleurs</option>
                             <option value="arbres">Arbres</option>
@@ -140,40 +142,46 @@
                             <option value="plantes-grasses">Plantes grasses</option>
                             <option value="aromatiques">Plantes aromatiques</option>
                         </select>
+                        <p id="messagecategorie" class="text-sm text-red-600"></p>
                     </div>
                     <div>
-                        <label for="exposition" class="block text-gray-700 font-medium mb-2"> Exposition <span class="text-red-500">*</span></label>
-                        <select id="exposition" name="exposition" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-2 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <label for="exposition" class="block text-gray-700 font-medium mb-2"> Exposition </label>
+                        <select id="exposition" name="exposition"  class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-1 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
                             <option value="">Choisir l'exposition...</option>
                             <option value="soleil">Plein soleil</option>
                             <option value="mi-ombre">Mi-ombre</option>
                             <option value="ombre">Ombre</option>
                         </select>
+                        <p id="messageexposition" class="text-sm text-red-600"></p>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                     <div>
-                        <label for="quantite" class="block text-gray-700 font-medium mb-2">Quantité en stock<span class="text-red-500">*</span></label>
-                        <input type="number" id="quantite" name="quantite" min="0" placeholder="Ex : 15" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-2 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <label for="quantite" class="block text-gray-700 font-medium mb-2">Quantité en stock</label>
+                        <input type="number" id="quantite" name="quantite"  placeholder="Ex : 15"  class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-1 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <p id="messagequantite" class="text-sm text-red-600"></p>
                     </div>
                     <div>
-                        <label for="prix" class="block text-gray-700 font-medium mb-2">Prix unitaire (DH)<span class="text-red-500">*</span></label>
-                        <input type="number" id="prix" name="prix" min="0" step="0.01" placeholder="Ex : 45.00" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-2 outline-non focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <label for="prix" class="block text-gray-700 font-medium mb-2">Prix unitaire (DH)</label>
+                        <input type="number" id="prix" name="prix"  step="0.01" placeholder="Ex : 45.00" class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-1 outline-non focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <p id="messageprix" class="text-sm text-red-600"></p>
                     </div> 
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                     <div>
-                        <label  for="watering" class="block text-gray-700 font-medium mb-2"> Fréquence d'arrosage<span class="text-red-500">*</span></label>
-                        <select id="watering" name="watering" required class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-2 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
-                            <option value="">Choisir l'exposition...</option>
+                        <label  for="watering" class="block text-gray-700 font-medium mb-2"> Fréquence d'arrosage</label>
+                        <select id="watering" name="watering"  class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-1 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                            <option value="">Choisir l'état de watering...</option>
                             <option value="faible">Faible</option>
                             <option value="modéré">Modéré</option>
                             <option value="fréquent">Fréquent</option>
                         </select>
+                        <p id="messagewatering" class="text-sm text-red-600"></p>
                     </div>
                     <div>
                         <label for="image"class="block text-gray-700 font-medium mb-2">URL de l'image<span class="text-gray-400">(optionnel)</span></label>
                         <input type="url" id="image" name="image" placeholder="https://exemple.com/image-plante.jpg" class="w-full bg-gray-50 border border-gray-300 rounded-2xl px-5 py-2 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
+                        <p id="messagelien_image" class="text-sm text-red-600"></p>
                     </div>
                 </div>
                 <div class="flex flex-col-reverse sm:flex-row justify-end gap-3">
