@@ -1,0 +1,37 @@
+// DOM de function Ajouter les plantes
+export const nomplante=document.querySelector("#nom");
+export const scientifique=document.querySelector("#scientifique");
+export const categorie=document.querySelector("#categorie");
+export const exposition=document.querySelector("#exposition");
+export const quantite=document.querySelector("#quantite");
+export const prix=document.querySelector("#prix");
+export const lien_image=document.querySelector("#image");
+export const watering=document.querySelector("#watering");
+export const messagenom=document.querySelector("#messagenom");
+export const messagescientifique=document.querySelector("#messagescientifique");
+export const messagecategorie=document.querySelector("#messagecategorie");
+export const messageexposition=document.querySelector("#messageexposition");
+export const messagequantite=document.querySelector("#messagequantite");
+export const messageprix=document.querySelector("#messageprix");
+export const messagewatering=document.querySelector("#messagewatering");
+export const messagelien_image=document.querySelector("#messagelien_image");
+
+// Afficher le formulaire Ajouter plante
+export const form=document.querySelector("#form-ajouter");
+export const btnajouter=document.querySelector("#btn-ajouter");
+export const formjouter=document.querySelector("#formjouter");
+
+// button annuler formulaire Ajouter plante
+export const btnX=document.querySelector("#btnX");
+
+// container de plants
+export const Container=document.querySelector("#plantsContainer");
+
+//Nombre total de références (espèces en stock).
+export const NombreTotal=document.querySelector("#Nombre-total")
+
+//Quantité globale d'unités en stock.
+export const QuantitéGlobale=document.querySelector("#Quantité-globale");
+
+// Valeur financière totale de l'inventaire (en DH).
+export const ValeurFinancière=document.querySelector("#Valeur-financière");

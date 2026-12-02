@@ -1,17 +1,9 @@
+// les elements dans dom
+import {messagenom,messagescientifique,messagecategorie,messageexposition,messagequantite,messageprix,messagewatering,messagelien_image} from "./DOM.js";
 // fonction de validation de form ajouter plante;
 export function formAjouter(nomplante,scientifique,categorie,exposition,quantite,prix,lien_image,watering){
-
-    const messagenom=document.querySelector("#messagenom");
-    const messagescientifique=document.querySelector("#messagescientifique");
-    const messagecategorie=document.querySelector("#messagecategorie");
-    const messageexposition=document.querySelector("#messageexposition");
-    const messagequantite=document.querySelector("#messagequantite");
-    const messageprix=document.querySelector("#messageprix");
-    const messagewatering=document.querySelector("#messagewatering");
-    const messagelien_image=document.querySelector("#messagelien_image");
-    
     let valid=true;
-    const regex=/^[a-zA-Z]+$/;
+    const regex=/^[a-zA-Z]+( [a-zA-Z]+)*$/;
     if(!regex.test(nomplante.value.trim())){
         messagenom.textContent= "Le nom est obligatoire et doit contenir uniqement des lettres";
         console.log("eee")
@@ -76,4 +68,5 @@ export function formAjouter(nomplante,scientifique,categorie,exposition,quantite
     if(!valid){
         return false;
     }
+    return true;
 }

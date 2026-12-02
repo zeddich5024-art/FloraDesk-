@@ -1,16 +1,21 @@
 // Récupération de données plantes
 import { dataplant } from "./fetchdata.js";
+
 // fonction de validation de form ajouter plante;
 import { formAjouter } from "./validation.js";
+
+import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnajouter,formjouter} from "./DOM.js";
 const plantes= await dataplant();
+let editingId=null;
 // afficher les plantes
 function Afficher_Plante(){
-    const Container=document.querySelector("#plantsContainer");
+    Container.innerHTML="";
     plantes.forEach(plante=>{
     const card=document.createElement("article");
     card.className="bg-white rounded-3xl overflow-hidden border-2 border-green-200 shadow-sm hover:shadow-lg";
     card.innerHTML=`
     <!-- Image -->
+
     <div class="relative h-64">
     <img src="${plante.image}"  alt="${plante.name}" class="w-full h-full object-cover">
     <!-- Catégorie -->
@@ -38,18 +43,34 @@ function Afficher_Plante(){
     </div>
     `;
     Container.appendChild(card);
+    
+    // button Modifier 
+    const btnmodifier=card.querySelector('#modifierPlante')
+    btnmodifier.addEventListener("click",()=>{
+        editingId=plante.id;
+        nomplante.value=plante.name;
+        scientifique.value=plante.scientificName;
+        categorie.value=plante.category;
+        exposition.value=plante.exposition;
+        quantite.value=plante.quantity;
+        console.log(quantite.value)
+        prix.value=plante.price;
+        lien_image.value=plante.image;
+        watering.value=plante.watering;
+        form.showModal();
+        //form.reset();
+    })
 })
+
 }
 function Tableau_bord(){
     //Nombre total de références (espèces en stock).
-    const NombreTotal=document.querySelector("#Nombre-total")
     NombreTotal.textContent=plantes.filter(plante => plante.quantity > 0).length;
+
     //Quantité globale d'unités en stock.
-    const QuantitéGlobale=document.querySelector("#Quantité-globale");
     QuantitéGlobale.textContent=plantes.reduce((somme,plante) => somme+plante.quantity,0)
     
     // Valeur financière totale de l'inventaire (en DH).
-    const ValeurFinancière=document.querySelector("#Valeur-financière");
     ValeurFinancière.textContent=plantes.reduce((somme,plante) => somme+(plante.price * plante.quantity),0)
 
 }
@@ -57,8 +78,6 @@ function Tableau_bord(){
 let Index=plantes.length + 1;
 
 // Afficher le formulaire Ajouter plante
-const form=document.querySelector("#form-ajouter");
-const btnajouter=document.querySelector("#btn-ajouter")
 btnajouter.addEventListener("click",()=>{
     form.showModal();
 })
@@ -71,17 +90,28 @@ btnX.addEventListener("click",()=>{
 
 // function Ajouter les plantes
 function AjouterPlante(){
-    const nomplante=document.querySelector("#nom");
-    const scientifique=document.querySelector("#scientifique");
-    const categorie=document.querySelector("#categorie");
-    const exposition=document.querySelector("#exposition");
-    const quantite=document.querySelector("#quantite");
-    const prix=document.querySelector("#prix");
-    const lien_image=document.querySelector("#image");
-    const watering=document.querySelector("#watering");
+
     if(!formAjouter(nomplante,scientifique,categorie,exposition,quantite,prix,lien_image,watering)){
         return;
     }
+    if(editingId !== null){
+        //form modifier
+        const index=plantes.findIndex(plante=> plante.id === editingId)
+        plantes[index]={
+            id: "plt-" + Index,
+            name: nomplante.value,
+            scientificName: scientifique.value,
+            category: categorie.value,
+            exposition: exposition.value,
+            watering: watering.value,
+            quantity: Number(quantite.value),
+            price: Number(prix.value),
+            image: lien_image.value
+        }
+        console.log("eeee")
+        editingId=null;
+    }
+    else{
     const plante={
       id: "plt-" + Index,
       name: nomplante.value,
@@ -92,21 +122,25 @@ function AjouterPlante(){
       quantity: Number(quantite.value),
       price: Number(prix.value),
       image: lien_image.value
-    }
+    }  
+    console.log("dddd")
     plantes.push(plante);
-    form.close();
     Index++;
+    } 
+    formjouter.reset();
+    form.close();   
 }
 
 // form ajouter plante
-const formjouter=document.querySelector("#formjouter");
+
 formjouter.addEventListener("submit",(e)=>{
     e.preventDefault();
     AjouterPlante();
-    formjouter.reset(); 
+     
     
     Tableau_bord();
     Afficher_Plante();
 })
+
 Tableau_bord()
 Afficher_Plante();
