@@ -4,14 +4,14 @@ import { dataplant } from "./fetchdata.js";
 // fonction de validation de form ajouter plante;
 import { formAjouter } from "./validation.js";
 
-import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnajouter,formjouter,confirmSupprimer,btnAnnuler,confirmDelete} from "./DOM.js";
+import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnX,btnajouter,formjouter,confirmSupprimer,btnAnnuler,confirmDelete,search,categories,trier} from "./DOM.js";
 const plantes= await dataplant();
 let editingId=null;
 let planteASupprimer = null;
 // afficher les plantes
-function Afficher_Plante(){
+function Afficher_Plante(array){
     Container.innerHTML="";
-    plantes.forEach(plante=>{
+    array.forEach(plante=>{
     const card=document.createElement("article");
     card.className="bg-white rounded-3xl overflow-hidden border-2 border-green-200 shadow-sm hover:shadow-lg";
     card.innerHTML=`
@@ -72,15 +72,15 @@ function Afficher_Plante(){
 })
 
 }
-function Tableau_bord(){
+function Tableau_bord(array){
     //Nombre total de références (espèces en stock).
-    NombreTotal.textContent=plantes.filter(plante => plante.quantity > 0).length;
+    NombreTotal.textContent=array.filter(plante => plante.quantity > 0).length;
 
     //Quantité globale d'unités en stock.
-    QuantitéGlobale.textContent=plantes.reduce((somme,plante) => somme+plante.quantity,0)
+    QuantitéGlobale.textContent=array.reduce((somme,plante) => somme+plante.quantity,0)
     
     // Valeur financière totale de l'inventaire (en DH).
-    ValeurFinancière.textContent=plantes.reduce((somme,plante) => somme+(plante.price * plante.quantity),0)
+    ValeurFinancière.textContent=array.reduce((somme,plante) => somme+(plante.price * plante.quantity),0)
 
 }
 // idex de card plante
@@ -92,7 +92,7 @@ btnajouter.addEventListener("click",()=>{
 })
  
 // button annuler formulaire Ajouter plante
-const btnX=document.querySelector("#btnX");
+
 btnX.addEventListener("click",()=>{
     form.close();
 })
@@ -160,12 +160,54 @@ function confirmer(){
     confirmDelete.addEventListener("click", () => {
         const index = plantes.findIndex(p => p.id === planteASupprimer);
         if (index !== -1) {plantes.splice(index, 1);}
-        Afficher_Plante();
-        Tableau_bord();
+        Afficher_Plante(plantes);
+        Tableau_bord(plantes);
         confirmSupprimer.close();
         planteASupprimer = null;
 });
 }
+
+// function de search et filter et trier
+function search_filter_trier(){
+    const text=search.value.trim().toLowerCase();
+    console.log(text)
+    const resultat = plantes.filter(plante =>{
+        
+        const correspondcatig= categories.value ==="Toutes" || plante.category === categories.value;
+        const correspondRecherche=plante.name.toLowerCase().includes(text) ;
+        return correspondcatig && correspondRecherche;
+    })
+    
+    if(trier.value ==="nom-asc"){
+        resultat.sort((a, b) => a.name.localeCompare(b.name)) 
+    }
+    if(trier.value ==="nom-desc"){
+        resultat.sort((a, b) => b.name.localeCompare(a.name)) 
+    }
+    if(trier.value ==="prix-asc"){
+        resultat.sort((a, b) => a.price-b.price) 
+    }
+    if(trier.value ==="prix-desc"){
+        resultat.sort((a, b) => b.price-a.price) 
+    }
+    if(trier.value ==="stock-asc"){
+        resultat.sort((a, b) => a.quantity-b.quantity) 
+    }
+    if(trier.value ==="stock-desc"){
+        resultat.sort((a, b) => b.quantity-a.quantity) 
+    }
+    Tableau_bord(resultat)
+    Afficher_Plante(resultat)
+}
+categories.addEventListener('change',search_filter_trier)
+
+search.addEventListener("input",search_filter_trier)
+
+trier.addEventListener("change",search_filter_trier)
+
+
+
+
 confirmer();
-Tableau_bord()
-Afficher_Plante();
+Tableau_bord(plantes)
+Afficher_Plante(plantes);

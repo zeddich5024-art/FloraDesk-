@@ -40,3 +40,8 @@ export const ValeurFinancière=document.querySelector("#Valeur-financière");
 export const confirmSupprimer=document.querySelector("#confirmSupprimer");
 export const btnAnnuler=document.querySelector("#cancelDelete");
 export const confirmDelete=document.querySelector("#confirmDelete");
+
+// search et filter de categories et trier;
+export const search=document.querySelector("#search");
+export const categories=document.querySelector("#categories");
+export const trier=document.querySelector("#trier");
