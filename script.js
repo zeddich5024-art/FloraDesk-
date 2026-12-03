@@ -30,7 +30,10 @@ function Afficher_Plante(array){
     <div class="px-6 py-4">
     <h2 class="text-2xl font-bold text-gray-900">${plante.name}</h2>
     <p class="text-gray-500 ">${plante.scientificName}</p>
-    <span class="inline-block mt-5 bg-amber-100 text-amber-700 px-4 py-2 rounded-xl">${plante.exposition}</span>
+    <div class="flex justify-between">
+    <span class="inline-block mt-5 bg-amber-100 text-amber-700 px-4 py-2 rounded-xl"><i class="fa-solid fa-sun"></i>${plante.exposition}</span>
+    <span class="inline-block mt-5 bg-blue-100 text-blue-700 px-4 py-2 rounded-xl"><i class="fa-solid fa-droplet"></i>${plante.watering}</span>
+    </div>
     </div>
     <div class="border-t border-gray-100 p-6 flex justify-between items-center">
     <div>                
