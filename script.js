@@ -4,7 +4,7 @@ import { dataplant } from "./fetchdata.js";
 // fonction de validation de form ajouter plante;
 import { formAjouter } from "./validation.js";
 
-import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnX,btnajouter,formjouter,confirmSupprimer,btnAnnuler,confirmDelete,search,categories,trier} from "./DOM.js";
+import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnX,btnajouter,formjouter,confirmSupprimer,btnAnnuler,confirmDelete,search,categories,trier,searchVille,btnsearch} from "./DOM.js";
 const plantes= await dataplant();
 let editingId=null;
 let planteASupprimer = null;
@@ -208,9 +208,15 @@ search.addEventListener("input",search_filter_trier)
 
 trier.addEventListener("change",search_filter_trier)
 
-
-
-
+// function de Apporter le nom de ville
+function nomVille(){
+    btnsearch.addEventListener('click',()=>{
+        const ville= searchVille.value.trim().toLowerCase();
+        getCoordonnees(ville);
+    })
+}
+import {getCoordonnees} from "./api.js";
+nomVille();
 confirmer();
 Tableau_bord(plantes)
 Afficher_Plante(plantes);

@@ -45,3 +45,7 @@ export const confirmDelete=document.querySelector("#confirmDelete");
 export const search=document.querySelector("#search");
 export const categories=document.querySelector("#categories");
 export const trier=document.querySelector("#trier");
+
+// search de ville dans la météo
+export const searchVille=document.querySelector("#search-Ville");
+export const btnsearch=document.querySelector("#btn-search");
