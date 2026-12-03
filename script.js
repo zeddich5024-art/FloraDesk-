@@ -4,9 +4,10 @@ import { dataplant } from "./fetchdata.js";
 // fonction de validation de form ajouter plante;
 import { formAjouter } from "./validation.js";
 
-import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnajouter,formjouter} from "./DOM.js";
+import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnajouter,formjouter,confirmSupprimer,btnAnnuler,confirmDelete} from "./DOM.js";
 const plantes= await dataplant();
 let editingId=null;
+let planteASupprimer = null;
 // afficher les plantes
 function Afficher_Plante(){
     Container.innerHTML="";
@@ -58,8 +59,16 @@ function Afficher_Plante(){
         lien_image.value=plante.image;
         watering.value=plante.watering;
         form.showModal();
-        //form.reset();
     })
+
+    // button suppremer 
+    const btnsuppremer=card.querySelector('#supprimerPlante');
+    
+    btnsuppremer.addEventListener("click",()=>{
+        planteASupprimer = plante.id;
+        confirmSupprimer.showModal();
+    })
+  
 })
 
 }
@@ -132,7 +141,6 @@ function AjouterPlante(){
 }
 
 // form ajouter plante
-
 formjouter.addEventListener("submit",(e)=>{
     e.preventDefault();
     AjouterPlante();
@@ -141,6 +149,23 @@ formjouter.addEventListener("submit",(e)=>{
     Tableau_bord();
     Afficher_Plante();
 })
-
+// function confirmer la function suppremer
+function confirmer(){
+    // Annuler
+    btnAnnuler.addEventListener("click", () => {
+        confirmSupprimer.close();
+        planteASupprimer = null;
+    });
+    // Confirmer
+    confirmDelete.addEventListener("click", () => {
+        const index = plantes.findIndex(p => p.id === planteASupprimer);
+        if (index !== -1) {plantes.splice(index, 1);}
+        Afficher_Plante();
+        Tableau_bord();
+        confirmSupprimer.close();
+        planteASupprimer = null;
+});
+}
+confirmer();
 Tableau_bord()
 Afficher_Plante();

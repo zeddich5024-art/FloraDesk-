@@ -3,7 +3,7 @@ import {messagenom,messagescientifique,messagecategorie,messageexposition,messag
 // fonction de validation de form ajouter plante;
 export function formAjouter(nomplante,scientifique,categorie,exposition,quantite,prix,lien_image,watering){
     let valid=true;
-    const regex=/^[a-zA-Z]+( [a-zA-Z]+)*$/;
+    const regex=/^[a-zA-ZÀ-ÿ]+( [a-zA-ZÀ-ÿ]+)*$/;
     if(!regex.test(nomplante.value.trim())){
         messagenom.textContent= "Le nom est obligatoire et doit contenir uniqement des lettres";
         console.log("eee")
@@ -42,8 +42,9 @@ export function formAjouter(nomplante,scientifique,categorie,exposition,quantite
     else{
         messagequantite.textContent="";
     }
-    const regexprix = /^[1-9][0-9]*$/;
-    if(prix.value.trim() === "" || !regexprix.test(Number(prix.value.trim()))){
+    const regexprix = /^\d+(\.\d+)?$/;
+    const value = prix.value.trim().replace(",", ".");
+    if(value === "" || !regexprix.test(value) || Number(value) <= 0){
         messageprix.textContent= "Le prix doit être un nombre entier supérieur à 0.";
         valid=false;
     }

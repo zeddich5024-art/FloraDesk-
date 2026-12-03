@@ -35,3 +35,8 @@ export const QuantitéGlobale=document.querySelector("#Quantité-globale");
 
 // Valeur financière totale de l'inventaire (en DH).
 export const ValeurFinancière=document.querySelector("#Valeur-financière");
+
+// Confirmer la supprimer le plante
+export const confirmSupprimer=document.querySelector("#confirmSupprimer");
+export const btnAnnuler=document.querySelector("#cancelDelete");
+export const confirmDelete=document.querySelector("#confirmDelete");
