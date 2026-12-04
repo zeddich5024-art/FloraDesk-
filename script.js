@@ -5,7 +5,17 @@ import { dataplant } from "./fetchdata.js";
 import { formAjouter } from "./validation.js";
 
 import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnX,btnajouter,formjouter,confirmSupprimer,btnAnnuler,confirmDelete,search,categories,trier,searchVille,btnsearch,messageError,message} from "./DOM.js";
-const plantes= await dataplant();
+const key_local="plantes";
+async function getplants(){
+    const data=localStorage.getItem("plantes");
+    if(data) return JSON.parse(data);
+    return await dataplant();
+}
+function setplantes(){
+    localStorage.setItem(key_local,JSON.stringify(plantes))
+}
+const plantes=await getplants();
+
 let editingId=null;
 let planteASupprimer = null;
 // afficher les plantes
@@ -136,19 +146,22 @@ function AjouterPlante(){
       image: lien_image.value
     }  
     console.log("dddd")
-    plantes.push(plante);
+    plantes.push(plante); 
+   
     Index++;
     } 
-    formjouter.reset();
+    setplantes();
+    formjouter.reset(); 
+    Tableau_bord(plantes)
+    Afficher_Plante(plantes);
     form.close();   
+   
 }
 
 // form ajouter plante
 formjouter.addEventListener("submit",(e)=>{
     e.preventDefault();
     AjouterPlante();
-     
-    
     Tableau_bord();
     Afficher_Plante();
 })
@@ -163,6 +176,7 @@ function confirmer(){
     confirmDelete.addEventListener("click", () => {
         const index = plantes.findIndex(p => p.id === planteASupprimer);
         if (index !== -1) {plantes.splice(index, 1);}
+        setplantes();
         Afficher_Plante(plantes);
         Tableau_bord(plantes);
         confirmSupprimer.close();

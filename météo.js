@@ -24,16 +24,14 @@ export async function getCoordonnees(ville){
         const data=await res.json();
         dataMeteo.classList.remove("hidden")
         const current=data.current;
+        console.log(current)
             for(let [code,weatherState] of Object.entries(weatherStates)){
-                console.log(weatherState.name)
-                console.log(current.weather_code)
                 if(current.weather_code == code){
                     weatherIcon.className=`fa-solid ${weatherState.icon} text-4xl`
                     status.textContent=weatherState.name;
-                    console.log(weatherState.name)
                 }
             }
-            nomVille.textContent=ville;
+            nomVille.textContent=object.name;
             temperature.textContent=current.temperature_2m;
             precipitation.textContent=current.precipitation;
             humidity.textContent=current.relative_humidity_2m;
@@ -41,7 +39,8 @@ export async function getCoordonnees(ville){
             messageChargement.textContent="";
         
     }catch(e){
-        messageError.classList.toggle("hidden");
+        messageChargement.textContent="";
+        messageError.classList.remove("hidden");
         message.textContent=e.message;
     }
 }

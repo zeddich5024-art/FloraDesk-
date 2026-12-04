@@ -51,14 +51,14 @@ export const searchVille=document.querySelector("#search-Ville");
 export const btnsearch=document.querySelector("#btn-search");
 
 // les donnes de météo
-export const messageChargement = document.getElementById("message-chargemment");
-export const messageError = document.getElementById("message-error");
-export const message = document.getElementById("message");
-export const dataMeteo = document.getElementById("datamétéo");
-export const weatherIcon = document.getElementById("weatherIcon");
-export const temperature = document.getElementById("temperture");
-export const status = document.getElementById("stauts");
-export const precipitation = document.getElementById("precipitation");
-export const humidity = document.getElementById("humidity");
-export const wind = document.getElementById("wind");
-export const nomVille = document.getElementById("nomVille");
+export const messageChargement = document.querySelector("#message-chargemment");
+export const messageError = document.querySelector("#message-error");
+export const message = document.querySelector("#message");
+export const dataMeteo = document.querySelector("#datamétéo");
+export const weatherIcon = document.querySelector("#weatherIcon");
+export const temperature = document.querySelector("#temperture");
+export const status = document.querySelector("#stauts");
+export const precipitation = document.querySelector("#precipitation");
+export const humidity = document.querySelector("#humidity");
+export const wind = document.querySelector("#wind");
+export const nomVille = document.querySelector("#nomVille");
