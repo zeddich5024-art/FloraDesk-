@@ -24,7 +24,7 @@ export async function getCoordonnees(ville){
         const data=await res.json();
         dataMeteo.classList.remove("hidden")
         const current=data.current;
-        console.log(current)
+        
             for(let [code,weatherState] of Object.entries(weatherStates)){
                 if(current.weather_code == code){
                     weatherIcon.className=`fa-solid ${weatherState.icon} text-4xl`
@@ -37,7 +37,17 @@ export async function getCoordonnees(ville){
             humidity.textContent=current.relative_humidity_2m;
             wind.textContent=current.wind_speed_10m;
             messageChargement.textContent="";
-        
+        const meteolocal={
+            nom_vulle:object.name,
+            temperature:current.temperature_2m,
+            precipitation:current.precipitation,
+            humidity:current.relative_humidity_2m,
+            wind:current.wind_speed_10m,
+        }
+        const stock_meteolocal = JSON.parse(localStorage.getItem('stock_meteolocal')) || [];
+        stock_meteolocal.push(meteolocal)
+        localStorage.setItem('stock_meteolocal',JSON.stringify(stock_meteolocal));
+        return localStorage.getItem('stock_meteolocal'); 
     }catch(e){
         messageChargement.textContent="";
         messageError.classList.remove("hidden");

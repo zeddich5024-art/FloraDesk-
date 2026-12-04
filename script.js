@@ -224,7 +224,7 @@ trier.addEventListener("change",search_filter_trier)
 
 // function de Apporter le nom de ville
 function nomVille(){
-    btnsearch.addEventListener('click',()=>{
+    btnsearch.addEventListener('click',async()=>{
         const ville= searchVille.value.trim().toLowerCase();
         // Vérifier le champ
         if(ville === ""){
@@ -233,7 +233,8 @@ function nomVille(){
             return;
         }
         messageError.classList.add("hidden")
-        getCoordonnees(ville);
+        const datalocalmeteo= await getCoordonnees(ville);
+        console.log(datalocalmeteo)
     })
 }
 import {getCoordonnees} from "./météo.js";
