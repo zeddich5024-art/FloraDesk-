@@ -1,4 +1,4 @@
-import {messageChargement,messageError,message,dataMeteo,weatherIcon,temperature,status,precipitation,humidity,wind,nomVille}from "./DOM.js"
+import {messageChargement,messageError,message,dataMeteo,weatherIcon,temperature,status,precipitation,humidity,wind,nomVille,messageConseil}from "./DOM.js"
 // Apporter le nom de ville
 export async function getCoordonnees(ville){
     // vérifier Internet
@@ -27,7 +27,7 @@ export async function getCoordonnees(ville){
         
             for(let [code,weatherState] of Object.entries(weatherStates)){
                 if(current.weather_code == code){
-                    weatherIcon.className=`fa-solid ${weatherState.icon} text-4xl`
+                    weatherIcon.className=`fa-solid ${weatherState.icon} text-4xl`;
                     status.textContent=weatherState.name;
                 }
             }
@@ -36,16 +36,17 @@ export async function getCoordonnees(ville){
             precipitation.textContent=current.precipitation;
             humidity.textContent=current.relative_humidity_2m;
             wind.textContent=current.wind_speed_10m;
+            getIrrigationAdvice(current.temperature_2m, current.precipitation)
             messageChargement.textContent="";
         const meteolocal={
-            nom_vulle:object.name,
+            nom_ville:object.name,
             temperature:current.temperature_2m,
             precipitation:current.precipitation,
             humidity:current.relative_humidity_2m,
             wind:current.wind_speed_10m,
         }
         const stock_meteolocal = JSON.parse(localStorage.getItem('stock_meteolocal')) || [];
-        stock_meteolocal.push(meteolocal)
+        stock_meteolocal.unshift(meteolocal)
         localStorage.setItem('stock_meteolocal',JSON.stringify(stock_meteolocal));
         return localStorage.getItem('stock_meteolocal'); 
     }catch(e){
@@ -85,3 +86,14 @@ const weatherStates = {
     97: { name: "Heavy thunderstorm", icon: "fa-cloud-bolt" },
     99: { name: "Thunderstorm with heavy hail", icon: "fa-cloud-bolt" }
 };
+export function getIrrigationAdvice(temperature, precipitation) {
+  if (precipitation > 0) {
+    messageConseil.textContent= "Des précipitations sont enregistrées actuellement. Vérifiez l'humidité du sol avant d'arroser.";
+  }
+
+  if (temperature >= 30) {
+    messageConseil.textContent= "Temps chaud : surveillez l'humidité du sol. Si nécessaire, privilégiez un arrosage tôt le matin ou en soirée.";
+  }
+
+  messageConseil.textContent= "Aucune précipitation enregistrée actuellement. Vérifiez l'humidité du sol avant d'arroser.";
+}

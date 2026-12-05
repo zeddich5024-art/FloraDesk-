@@ -62,3 +62,4 @@ export const precipitation = document.querySelector("#precipitation");
 export const humidity = document.querySelector("#humidity");
 export const wind = document.querySelector("#wind");
 export const nomVille = document.querySelector("#nomVille");
+export const messageConseil = document.querySelector("#message-Conseil");

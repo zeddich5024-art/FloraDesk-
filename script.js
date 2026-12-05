@@ -1,10 +1,11 @@
 // Récupération de données plantes
 import { dataplant } from "./fetchdata.js";
 
+import {getCoordonnees,getIrrigationAdvice} from "./météo.js";
 // fonction de validation de form ajouter plante;
 import { formAjouter } from "./validation.js";
 
-import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnX,btnajouter,formjouter,confirmSupprimer,btnAnnuler,confirmDelete,search,categories,trier,searchVille,btnsearch,messageError,message} from "./DOM.js";
+import {nomplante, scientifique, categorie,exposition,quantite,prix,lien_image,watering,Container,NombreTotal,QuantitéGlobale,ValeurFinancière,form,btnX,btnajouter,formjouter,confirmSupprimer,btnAnnuler,confirmDelete,search,categories,trier,searchVille,btnsearch,messageError,message,nomVille,temperature,precipitation,humidity,wind,dataMeteo} from "./DOM.js";
 const key_local="plantes";
 async function getplants(){
     const data=localStorage.getItem("plantes");
@@ -223,23 +224,41 @@ search.addEventListener("input",search_filter_trier)
 trier.addEventListener("change",search_filter_trier)
 
 // function de Apporter le nom de ville
-function nomVille(){
-    btnsearch.addEventListener('click',async()=>{
+function NomVille(){
+    btnsearch.addEventListener('click',()=>{
         const ville= searchVille.value.trim().toLowerCase();
         // Vérifier le champ
         if(ville === ""){
+            dataMeteo.classList.add("hidden");
             messageError.classList.remove("hidden")
             message.textContent="Veuillez saisir une ville.";
             return;
         }
         messageError.classList.add("hidden")
-        const datalocalmeteo= await getCoordonnees(ville);
-        console.log(datalocalmeteo)
+         getCoordonnees(ville);
+      
     })
+   
 }
-import {getCoordonnees} from "./météo.js";
+function AfficherDerniereVille() {
 
-nomVille();
+    const derniereVille = JSON.parse(
+        localStorage.getItem("stock_meteolocal")
+    );
+
+    if (!derniereVille) return;
+
+    nomVille.textContent = derniereVille[0].nom_ville;
+    temperature.textContent = derniereVille[0].temperature;
+    precipitation.textContent = derniereVille[0].precipitation;
+    humidity.textContent = derniereVille[0].humidity;
+    wind.textContent = derniereVille[0].wind;
+    getIrrigationAdvice(derniereVille[0].temperature, derniereVille[0].precipitation)
+    dataMeteo.classList.remove("hidden");
+}
+AfficherDerniereVille()
+//const datalocalmeteo= await getCoordonnees(ville);
+NomVille();
 confirmer();
 Tableau_bord(plantes)
 Afficher_Plante(plantes);
