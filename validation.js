@@ -59,13 +59,7 @@ export function formAjouter(nomplante,scientifique,categorie,exposition,quantite
     else{
         messagewatering.textContent="";
     }
-    if(lien_image.value.trim() === ""){
-        messagelien_image.textContent= "Le lien image est obligatoire";
-        valid=false;
-    }
-    else{
-        messagelien_image.textContent="";
-    }
+    
     if(!valid){
         return false;
     }

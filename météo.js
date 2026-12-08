@@ -10,7 +10,7 @@ export async function getCoordonnees(ville){
     messageError.classList.add("hidden")
     messageChargement.textContent="Chargement...";
     try{
-        const response=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=fr&format=json`);
+        const response=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=fr&countryCode=MA`);
         if(!response.ok) throw new Error (`Erreur ${response.status}`);
         const coordonnees=await response.json();
         if(!coordonnees.results || coordonnees.results.length===0){
@@ -51,6 +51,7 @@ export async function getCoordonnees(ville){
         return localStorage.getItem('stock_meteolocal'); 
     }catch(e){
         messageChargement.textContent="";
+        dataMeteo.classList.add("hidden")
         messageError.classList.remove("hidden");
         message.textContent=e.message;
     }

@@ -52,8 +52,8 @@ function Afficher_Plante(array){
     <p class="text-rose-600 font-semibold">Reste : ${plante.quantity} unités</p>
     </div>
     <div class="flex gap-4">
-    <button id="modifierPlante" class="text-gray-600 hover:text-green-700" aria-label="Modifier ${plante.name}"><i class="fa-solid fa-pen"></i></button>
-    <button id="supprimerPlante" class="text-gray-600 hover:text-red-600" aria-label="Supprimer ${plante.name}"><i class="fa-solid fa-trash-can"></i></button>
+    <button id="modifierPlante" class="text-gray-600 hover:text-green-700" ><i class="fa-solid fa-pen"></i></button>
+    <button id="supprimerPlante" class="text-gray-600 hover:text-red-600" ><i class="fa-solid fa-trash-can"></i></button>
     </div>
     </div>
     `;
